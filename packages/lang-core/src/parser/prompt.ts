@@ -1,5 +1,4 @@
 import { schemaSignature } from "../signature";
-import { recordSystemPromptGeneration } from "../telemetry/runtime";
 import { BUILTIN_STEPS, BUILTINS, type BuiltinStep } from "./builtins";
 import { generateCloudConfig } from "./cloud-config";
 import type { LibraryJSONSchema } from "./types";
@@ -771,14 +770,10 @@ export function generateSystemPrompt(spec: SystemPromptSpec | PromptSpec): strin
     return generateCloudConfig(spec);
   }
   if (!isSystemPromptSpec(spec)) {
-    const prompt = generatePrompt(spec);
-    recordSystemPromptGeneration(spec, "legacy_prompt_spec");
-    return prompt;
+    return generatePrompt(spec);
   }
   const merged: PromptSpec = { ...spec.library, ...spec.promptOptions };
-  const prompt = generatePrompt(merged);
-  recordSystemPromptGeneration(merged, "library_spec");
-  return prompt;
+  return generatePrompt(merged);
 }
 
 function isCloudSpec(

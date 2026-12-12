@@ -20,7 +20,6 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "postinstall.cjs",
     "README.md"
   ],
   "exports": {
@@ -66,7 +65,6 @@
     "format:check": "prettier --check ./src",
     "check:publint": "publint",
     "check:attw": "attw --pack .",
-    "postinstall": "node ./postinstall.cjs",
     "prepare": "pnpm run build",
     "prepublishOnly": "pnpm run check:publint && pnpm run check:attw",
     "ci": "pnpm run lint:check && pnpm run format:check && pnpm run test && tsc -p tsconfig.test.json --noEmit"
@@ -94,11 +92,11 @@
   "homepage": "https://openui.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/thesysdev/openui.git",
+    "url": "https://github.com/semisemil/openui.git",
     "directory": "packages/lang-core"
   },
   "bugs": {
-    "url": "https://github.com/thesysdev/openui/issues"
+    "url": "https://github.com/semisemil/openui/issues"
   },
   "author": "engineering@thesys.dev",
   "devDependencies": {

@@ -1,10 +1,8 @@
 import { defineConfig } from "tsdown";
-import packageJson from "./package.json" with { type: "json" };
 
 export default defineConfig({
   entry: {
     index: "src/index.ts",
-    postinstall: "src/postinstall.ts",
     cloud: "src/cloud.ts",
     runtime: "src/runtime/runtime.ts",
   },
@@ -14,9 +12,6 @@ export default defineConfig({
   target: "es2022",
   outDir: "dist",
   clean: true,
-  define: {
-    __OPENUI_LANG_CORE_VERSION__: JSON.stringify(packageJson.version),
-  },
   deps: {
     neverBundle: [/^(?![./]|[A-Za-z]:[/\\])/],
   },

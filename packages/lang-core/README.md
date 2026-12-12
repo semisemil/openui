@@ -8,13 +8,9 @@ Framework-agnostic core for OpenUI Lang. This is the parser, prompt-generation, 
 
 **Links:** [OpenUI Lang docs](https://openui.com/docs/openui-lang) | [GitHub repo](https://github.com/thesysdev/openui)
 
-## Install
+## Fork
 
-```bash
-npm install @openuidev/lang-core
-# or
-pnpm add @openuidev/lang-core
-```
+Interactive UI uses this fork of @openuidev/lang-core 1.3.0 (upstream fa0fc4132318cb869f4bca0d3193188f71f60fd4). It omits install and runtime telemetry. The public npm package is the upstream version, not this fork.
 
 ## What this package does
 
@@ -171,27 +167,6 @@ const merged = mergeStatements(original, patch);
 | Export | Description |
 | :--- | :--- |
 | `artifactTool(options?)` | From `@openuidev/lang-core/cloud`. Responses `tools[]` entry for Cloud's managed slides/report artifacts. |
-
-## Telemetry
-
-Lang Core sends pseudonymous installation telemetry during `postinstall`.
-Runtime usage telemetry is opt-in: set `OPENUI_RUNTIME_TELEMETRY_ENABLED=1` to allow
-limited telemetry from 10% of eligible server-side `generateSystemPrompt()` and
-`createParser().parse()` calls. Parser events include only the outcome, incomplete/root
-booleans, structural counts, fixed validation error-code counts, runtime metadata, and
-an optional locally hashed project identifier. They do not include OpenUI Lang source,
-schemas, component/prop/statement names, validation messages or paths, unresolved or
-orphaned names, exception content, credentials, application-user identifiers, or chat
-data. Browser and worker runtimes do not send runtime telemetry. Direct low-level
-`parse()` and streaming-parser calls are not included in the parser event.
-
-Capture servers can observe standard network metadata such as source IP even though
-it is not included in event properties.
-
-Set `OPENUI_TELEMETRY_DISABLED=1` or `DO_NOT_TRACK=1` to disable telemetry
-(these also override `OPENUI_RUNTIME_TELEMETRY_ENABLED`). Set
-`OPENUI_TELEMETRY_DEBUG=1` to print the installation payload to stdout without
-sending it.
 
 ### Runtime
 

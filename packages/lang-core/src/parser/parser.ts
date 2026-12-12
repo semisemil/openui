@@ -1,9 +1,4 @@
 import { evaluate } from "../runtime/evaluator";
-import {
-  captureParserParseException,
-  captureParserParseResult,
-  prepareParserParseTelemetry,
-} from "../telemetry/runtime";
 import type { ASTNode, Statement } from "./ast";
 import { isASTNode, walkAST } from "./ast";
 import { ACTION_DEFS, BUILTIN_CALLS, isBuiltin, isReservedCall, RESERVED_CALLS } from "./builtins";
@@ -830,15 +825,7 @@ export function createParser(schema: LibraryJSONSchema, rootName?: string): Pars
   const paramMap = compileSchema(schema);
   return {
     parse(input: string): ParseResult {
-      const telemetry = prepareParserParseTelemetry();
-      try {
-        const result = parse(input, paramMap, rootName);
-        captureParserParseResult(telemetry, result);
-        return result;
-      } catch (error) {
-        captureParserParseException(telemetry);
-        throw error;
-      }
+      return parse(input, paramMap, rootName);
     },
   };
 }
